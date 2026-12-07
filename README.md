@@ -1,2 +1,0 @@
-# sutou-portfolio
-Portfolio website
