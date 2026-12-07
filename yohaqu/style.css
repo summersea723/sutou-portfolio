@@ -1,0 +1,671 @@
+@charset "UTF-8";
+
+:root {
+    --white: rgb(255 255 255 / .5);
+    --lavender: #B7A1C8;
+    --gray: #A88A84;
+    --bgcolor: #F8F5F0;
+    --text-color: #544946;
+}
+
+body {
+    font-family: "Share", "Shippori Mincho", sans-serif;
+    letter-spacing: 1.2px;
+    color: var(--text-color);
+    background-color: var(--bgcolor);
+}
+
+.content {
+    font-size: 16px;
+    padding: 0 10px;
+
+}
+
+.sub-title {
+    font-size: 20px;
+    font-weight: 100;
+    background-image: linear-gradient(transparent 50%, rgb(183 161 200 / .5) 50%);
+    display: inline-block;
+    padding: 0 10px;
+    margin-bottom: 20px;
+
+}
+
+.fade-up,
+.fade-right,
+.fade-left {
+    opacity: 0;
+    filter: blur(6px);
+    transition:
+        opacity 1.5s ease,
+        filter 1.5s ease,
+        transform 1.5s ease;
+}
+
+.fade-up {
+    transform: translateY(30px);
+}
+
+.fade-right {
+    transform: translateX(40px);
+}
+
+.fade-left {
+    transform: translateX(-40px);
+}
+
+.fade-up.show,
+.fade-right.show,
+.fade-left.show {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(0, 0);
+}
+
+
+/* ------------------------------------------------------------ button----------------------*/
+.button {
+    padding: 50px 0 100px;
+
+    a {
+        position: relative;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        margin: 0 auto;
+        max-width: 140px;
+        padding: 10px 25px;
+        color: var(--text-color);
+        transition: 0.5s ease-in-out;
+        background: var(--bgcolor);
+        filter: drop-shadow(0px 2px 4px #ccc);
+        border-radius: 3px;
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px -5px rgb(0 0 0 / 15%), 0 0 5px rgb(0 0 0 / 10%);
+        }
+    }
+}
+
+/* ----------------------------------------------------------------header----------------- */
+header {
+    background-color: rgb(168 138 132 / .2);
+    z-index: 1000;
+
+    img {
+        max-width: 100%;
+        width: 80px;
+    }
+}
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+    transform-origin: right top;
+    scale: 0;
+    background: rgb(183 161 200 / .7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: .5s;
+    z-index: 1001;
+
+    &.open {
+        scale: 1;
+    }
+
+    ul {
+        display: grid;
+        gap: 20px;
+
+        li {
+            text-align: center;
+            list-style-type: none;
+
+            a {
+                font-size: 24px;
+                color: var(--bgcolor);
+                text-decoration: none;
+            }
+        }
+    }
+}
+
+.menu-btn {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    width: 30px;
+    height: 18px;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    z-index: 1002;
+
+    span {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: var(--gray);
+        transition: .5s;
+
+        &:nth-child(1) {
+            top: 0;
+        }
+
+        &:nth-child(2) {
+            top: 8px;
+        }
+
+        &:nth-child(3) {
+            top: 16px;
+        }
+    }
+
+    &.open {
+        span {
+            background-color: var(--white);
+
+            &:nth-child(1) {
+                translate: 0 8px;
+                rotate: 45deg;
+            }
+
+            &:nth-child(2) {
+                opacity: 0;
+            }
+
+            &:nth-child(3) {
+                translate: 0 -8px;
+                rotate: -45deg;
+            }
+        }
+    }
+
+}
+
+/* ----------------------------------------------------------------main-visual-------------- */
+.main-visual {
+    background-image: url(images/main-visual\ 1.webp);
+    max-width: 100%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+
+}
+
+.main-text {
+    display: flex;
+    flex-direction: column;
+
+    h2 {
+        font-size: 36px;
+        font-weight: 100;
+        display: inline-block;
+        background-color: var(--white);
+        margin-top: 30px;
+        padding-left: 10px;
+        width: fit-content;
+
+    }
+}
+
+.main-title {
+    font-weight: 100;
+    letter-spacing: 16px;
+    display: inline-block;
+    width: fit-content;
+    background-color: rgb(255 255 255 / 0.5);
+    margin-top: 30px;
+    padding: 10px;
+
+    h3 {
+        font-size: 36px;
+        font-weight: 100;
+    }
+
+    p {
+        padding-top: 5px;
+    }
+}
+
+/* -------------------------------------------------------------------contents------------- */
+
+.hirou {
+    background-image: url(images/hirou\ 1.webp);
+    background-position: right 100px;
+    min-height: 340px;
+    max-width: 100%;
+    margin-top: 100px;
+
+    p {
+        display: inline-block;
+        background-color: rgb(183 161 200 / .8);
+        line-height: 50px;
+        padding: 10px;
+        margin-top: 300px;
+    }
+}
+
+.mist {
+    padding-top: 100px;
+    max-width: 100%;
+    width: 100%;
+
+}
+
+.relax {
+    background-image: url(images/relax\ 1.webp);
+    background-position: left 100px;
+    min-height: 340px;
+    max-width: 100%;
+    margin-top: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+
+    p {
+        display: inline-block;
+        background-color: rgb(183 161 200 / .8);
+        text-align: right;
+        line-height: 50px;
+        padding: 10px;
+        margin-top: 300px;
+    }
+}
+
+
+.product {
+    padding-top: 100px;
+    width: 100%;
+    min-height: 100%;
+
+    /* 見出しを左寄せ */
+    .content,
+    .sub-title {
+        text-align: left;
+        margin-left: 0;
+    }
+
+    /* 商品画像を画面幅に合わせて伸縮 */
+    >img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* 商品名を右寄せ */
+    .puroduct-text {
+        background-color: rgb(183 161 200 / .8);
+        display: table;
+        margin: 10px 0 0 auto;
+        padding: 10px;
+
+        h3 {
+            font-size: 24px;
+            font-weight: 100;
+            letter-spacing: 10px;
+        }
+    }
+
+    /* 価格を右寄せ */
+    .price {
+        width: fit-content;
+        font-size: 36px;
+        background-color: rgb(183 161 200 / .8);
+        padding: 0 10px;
+        margin: 5px 0 50px auto;
+
+        small {
+            font-size: 16px;
+        }
+    }
+}
+
+.flavor {
+    padding-top: 100px;
+    background-color: rgb(183 161 200 / .3);
+
+    .flavor-item {
+        gap: 30px;
+        display: flex;
+        flex-direction: column;
+
+        .lavender,
+        .sandalwood {
+            background-color: rgba(100, 76, 119, 0.3);
+            padding: 10px 0;
+            display: flex;
+            gap: 30px;
+            align-items: center;
+
+        }
+
+        .lavender {}
+
+        .sandalwood {
+            flex-direction: row-reverse;
+
+        }
+
+        img {
+            max-width: 100%;
+            width: 120px;
+        }
+
+        .text p {
+            padding-top: 5px;
+        }
+    }
+
+    .sub-text {
+        text-align: center;
+        padding: 100px 0;
+        font-weight: 100;
+    }
+}
+
+.scene {
+    padding: 100px 0;
+
+    .scene-item {
+        padding: 50px 0;
+
+        .scene1,
+        .scene3 {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+
+            div {
+                align-items: flex-end;
+            }
+        }
+
+        .scene2 {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+    }
+
+    img {
+        max-width: 100%;
+        width: 80vw;
+    }
+
+    .scene-text {
+        display: flex;
+        flex-direction: column;
+        padding: 0 10px;
+
+        div {
+            display: flex;
+            align-items: baseline;
+
+            .scene-title {
+                font-size: 24px;
+                margin-left: 5px;
+                background-image: linear-gradient(transparent 50%, rgba(108, 103, 112, 0.2) 50%);
+                display: inline-block;
+                padding: 0 10px;
+            }
+        }
+
+        .number {
+            font-size: 26px;
+        }
+
+        .sub-text {
+            font-size: 14px;
+            padding-bottom: 50px;
+        }
+    }
+}
+
+.footer {
+    background-image: url(images/main-visual\ 1.webp);
+    max-width: 100%;
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+
+    .button {
+        position: absolute;
+        right: 10%;
+        top: 20%;
+    }
+}
+
+footer {
+    text-align: center;
+    padding: 10px;
+    background: rgb(183 161 200 / .5);
+}
+
+/* ------------------------------------------------------------デスクトップ ----------------------*/
+@media screen and (min-width: 1000px) {
+    .no-br {
+        display: none;
+    }
+
+    header {
+        .inner {
+
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        h1 {
+            padding: 0;
+        }
+
+        img {
+            width: 100px;
+        }
+    }
+
+    .nav {
+        position: static;
+        width: auto;
+        height: auto;
+        display: block;
+        scale: 1;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        transition: none;
+
+        ul {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+
+            li {
+                a {
+                    font-size: 16px;
+                    color: var(--text-color);
+                    transition: color 0.3s;
+
+                    &:hover {
+                        color: var(--lavender);
+                    }
+                }
+            }
+        }
+    }
+
+    .menu-btn {
+        display: none;
+    }
+
+    .main-visual {
+        background-image: url(images/main-visual\ 2.webp);
+        max-width: 100%;
+
+        .main-text {
+            width: 1000px;
+            margin: 0 auto;
+        }
+
+    }
+
+    .concept {
+        max-width: 1000px;
+        margin: 0 auto;
+
+        .hurou {
+            background-repeat: no-repeat;
+            width: 500px;
+            margin-top: 100px;
+            min-height: 340px;
+        }
+
+        .mist {
+            display: block;
+            margin: 0 auto;
+            width: 500px;
+        }
+
+
+        .relax {
+            background-repeat: no-repeat;
+            margin-top: 100px;
+            min-height: 340px;
+            padding-left: 300px;
+        }
+
+        .concept-item {
+
+            .sub-title {
+                display: table;
+                width: fit-content;
+                padding: 5px 10px;
+                margin-bottom: 20px;
+            }
+
+            p {
+                display: table;
+                width: fit-content;
+                line-height: 2.5;
+                padding: 10px;
+                margin-top: 0;
+            }
+        }
+    }
+
+    .product {
+        max-width: 1000px;
+        margin: 0 auto;
+
+        img {
+            max-width: 100%;
+            width: 500px;
+        }
+    }
+
+    .flavor {
+        width: 100%;
+
+        .content,
+        .sub-title {
+            margin-left: 200px;
+        }
+
+        .flavor-item {
+            flex-direction: row;
+            justify-content: center;
+            align-items: stretch;
+            flex-wrap: wrap;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+
+            .sub-text {
+                width: 100%;
+                text-align: center;
+                padding: 60px 0;
+            }
+        }
+
+        .lavender,
+        .sandalwood {
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+        }
+
+        img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+        }
+    }
+
+    .scene {
+        max-width: 1000px;
+        margin: 0 auto;
+
+        .scene1,
+        .scene3 {
+            flex-direction: row;
+            justify-content: right;
+        }
+
+        .scene2 {
+            justify-content: left;
+        }
+
+        img {
+            max-width: 100%;
+            width: 500px;
+        }
+
+        .scene-text {
+            display: flex;
+            flex-direction: column;
+            padding: 0 10px;
+
+            div {
+                display: flex;
+                align-items: baseline;
+
+                .scene-title {
+                    font-size: 24px;
+                    margin-left: 5px;
+                    background-image: linear-gradient(transparent 50%, rgba(108, 103, 112, 0.2) 50%);
+                    display: inline-block;
+                    padding: 0 10px;
+                }
+            }
+
+            .number {
+                font-size: 26px;
+            }
+
+            .sub-text {
+                font-size: 14px;
+                padding-bottom: 50px;
+            }
+        }
+    }
+
+    .footer {
+        background-image: url(images/main-visual\ 2.webp);
+        max-width: 100%;
+        .main-text {
+            margin-left: 200px;
+        }
+    }
+}
